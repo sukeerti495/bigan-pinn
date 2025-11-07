@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIGAN-PINN API Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+        
+        .nav {
+            background: #34495e;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav a:hover {
+            background: #3498db;
+        }
+        
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .method {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .method.get { background: #27ae60; }
+        .method.post { background: #f39c12; }
+        .method.put { background: #3498db; }
+        .method.delete { background: #e74c3c; }
+        
+        .path {
+            font-family: monospace;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .description {
+            margin: 15px 0;
+            color: #555;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .response {
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .architecture-diagram {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #bdc3c7;
+            text-align: center;
+        }
+        
+        .component {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BIGAN-PINN API Documentation</h1>
+            <div class="subtitle">BiGAN Physics-Informed Neural Networks - Complete API Reference</div>
+            <div class="badge">Version 1.0.0</div>
+            <div class="badge">REST API</div>
+            <div class="badge">JSON Responses</div>
+        </div>
+        
+        <div class="nav">
+            <a href="#overview">Overview</a>
+            <a href="#endpoints">Endpoints</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#examples">Examples</a>
+            <a href="#quickstart">Quick Start</a>
+        </div>
+        
+        <div class="content">
+            <div>
+                <div class="section" id="overview">
+                    <h2>📋 API Overview</h2>
+                    <p>The BIGAN-PINN API provides a complete interface for interacting with the BiGAN Physics-Informed Neural Networks framework. This advanced machine learning system combines generative adversarial networks with physical constraints for scientifically accurate predictions.</p>
+                    
+                    <div class="code-block">
+// Base URL
+http://localhost:8000
+
+// Authentication
+None required for development
+
+// Response Format
+JSON
+
+// HTTP Methods
+GET, POST
+                    </div>
+                </div>
+                
+                <div class="section" id="quickstart">
+                    <h2>🚀 Quick Start</h2>
+                    <p>Get started with these basic commands:</p>
+                    
+                    <div class="code-block">
+# Check API status
+curl http://localhost:8000/
+
+# View system architecture
+curl http://localhost:8000/architecture
+
+# Start training
+curl -X POST http://localhost:8000/train \
+  -H "Content-Type: application/json" \
+  -d '{"epochs": 100, "batch_size": 32}'
+
+# Make prediction
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"input_data": [0.1, 0.2, 0.3, 0.4]}'
+                    </div>
+                </div>
+                
+                <div class="section" id="architecture">
+                    <h2>🏗️ System Architecture</h2>
+                    <div class="architecture-diagram">
+                        <h3>BIGAN-PINN Framework</h3>
+                        <div class="component">📥 Input Data Layer</div>
+                        <div style="text-align: center;">↓</div>
+                        <div class="component">🔍 Encoder Network</div>
+                        <div style="text-align: center;">↓</div>
+                        <div class="component">🎨 Generator Network</div>
+                        <div style="text-align: center;">↓</div>
+                        <div class="component">🔎 Discriminator Network</div>
+                        <div style="text-align: center;">↓</div>
+                        <div class="component">⚛️ Physics Constraints</div>
+                        <div style="text-align: center;">↓</div>
+                        <div class="component">📊 Output & Analysis</div>
+                    </div>
+                    
+                    <h3>Key Components</h3>
+                    <ul style="margin-left: 20px; line-height: 1.6;">
+                        <li><strong>Encoder:</strong> Compresses input data to latent space</li>
+                        <li><strong>Generator:</strong> Creates synthetic data samples</li>
+                        <li><strong>Discriminator:</strong> Distinguishes real from generated data</li>
+                        <li><strong>Physics Constraints:</strong> Ensures physical plausibility</li>
+                        <li><strong>Training Engine:</strong> Adversarial training with physics regularization</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div>
+                <div class="section" id="endpoints">
+                    <h2>🔌 API Endpoints</h2>
+                    
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/</span>
+                        <div class="description">
+                            <strong>API Overview</strong> - Returns complete API information including architecture overview and available endpoints.
+                        </div>
+                        <div class="code-block">
+// Response Example
+{
+  "status": "success",
+  "message": "BIGAN-PINN API is running!",
+  "architecture": { ... },
+  "endpoints": { ... }
+}
+                        </div>
+                    </div>
+                    
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/architecture</span>
+                        <div class="description">
+                            <strong>System Architecture</strong> - Returns detailed information about the BIGAN-PINN framework components, training strategy, and technical specifications.
+                        </div>
+                        <div class="response">
+                            Returns JSON with complete architectural details
+                        </div>
+                    </div>
+                    
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/status</span>
+                        <div class="description">
+                            <strong>System Status</strong> - Returns current API status, system health metrics, and service availability.
+                        </div>
+                    </div>
+                    
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/train</span>
+                        <div class="description">
+                            <strong>Start Training</strong> - Initiates the BIGAN-PINN model training process with specified parameters.
+                        </div>
+                        <div class="code-block">
+// Request Body
+{
+  "epochs": 100,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "dataset": "path/to/dataset"
+}
+                        </div>
+                    </div>
+                    
+                    <div class="endpoint">
+                        <span class="method post">POST</span>
+                        <span class="path">/predict</span>
+                        <div class="description">
+                            <strong>Make Predictions</strong> - Uses the trained BIGAN-PINN model to make predictions on input data.
+                        </div>
+                        <div class="code-block">
+// Request Body
+{
+  "input_data": [0.1, 0.2, 0.3, 0.4, 0.5]
+}
+
+// Response
+{
+  "prediction": [0.85, 0.12, 0.03],
+  "confidence": 0.92
+}
+                        </div>
+                    </div>
+                    
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/metrics</span>
+                        <div class="description">
+                            <strong>Training Metrics</strong> - Returns current training progress, loss values, accuracy metrics, and performance statistics.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section" id="examples">
+                    <h2>💡 Usage Examples</h2>
+                    
+                    <h3>Python Example</h3>
+                    <div class="code-block">
+import requests
+import json
+
+# API base URL
+BASE_URL = "http://localhost:8000"
+
+# Check API status
+response = requests.get(f"{BASE_URL}/")
+print("API Status:", response.json())
+
+# Start training
+training_config = {
+    "epochs": 100,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "dataset": "C:/Users/dataset/"
+}
+
+response = requests.post(
+    f"{BASE_URL}/train",
+    json=training_config
+)
+print("Training started:", response.json())
+
+# Make prediction
+prediction_data = {
+    "input_data": [0.1, 0.2, 0.3, 0.4, 0.5]
+}
+
+response = requests.post(
+    f"{BASE_URL}/predict", 
+    json=prediction_data
+)
+result = response.json()
+print("Prediction:", result["prediction"])
+print("Confidence:", result["confidence"])
+                    </div>
+                    
+                    <h3>JavaScript Example</h3>
+                    <div class="code-block">
+// Using fetch API
+const baseUrl = 'http://localhost:8000';
+
+// Get architecture
+fetch(`${baseUrl}/architecture`)
+  .then(response => response.json())
+  .then(data => console.log('Architecture:', data));
+
+// Make prediction
+const predictionData = {
+  input_data: [0.1, 0.2, 0.3, 0.4, 0.5]
+};
+
+fetch(`${baseUrl}/predict`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(predictionData)
+})
+.then(response => response.json())
+.then(data => console.log('Prediction result:', data));
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            BIGAN-PINN API Documentation &copy; 2024 | Physics-Informed Machine Learning Framework
+        </div>
+    </div>
+</body>
+</html>

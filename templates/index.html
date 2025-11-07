@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIGAN-PINN API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .architecture-section, .api-info {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .architecture-section h2, .api-info h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .architecture-diagram {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #bdc3c7;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .component {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .api-endpoints {
+            margin-top: 20px;
+        }
+        
+        .endpoint {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .method {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 10px;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BIGAN-PINN API</h1>
+            <div class="subtitle">BiGAN Physics-Informed Neural Networks Platform</div>
+            <div class="status-badge">🟢 API Running Successfully</div>
+        </div>
+        
+        <div class="content">
+            <div class="architecture-section">
+                <h2>Architecture Overview</h2>
+                <div class="architecture-diagram">
+                    <h3>BIGAN-PINN Framework</h3>
+                    <div class="component">Input Data Layer</div>
+                    <div style="text-align: center;">↓</div>
+                    <div class="component">Generator Network</div>
+                    <div style="text-align: center;">↓</div>
+                    <div class="component">Discriminator Network</div>
+                    <div style="text-align: center;">↓</div>
+                    <div class="component">Physics-Informed Constraints</div>
+                    <div style="text-align: center;">↓</div>
+                    <div class="component">Output & Analysis</div>
+                </div>
+                
+                <h3>Key Components</h3>
+                <ul style="margin-left: 20px; line-height: 1.6;">
+                    <li><strong>Generator:</strong> Creates synthetic data samples</li>
+                    <li><strong>Discriminator:</strong> Distinguishes real from generated data</li>
+                    <li><strong>Physics Constraints:</strong> Ensures physical plausibility</li>
+                    <li><strong>Neural Networks:</strong> Deep learning backbone</li>
+                </ul>
+            </div>
+            
+            <div class="api-info">
+                <h2>API Information</h2>
+                <div class="api-endpoints">
+                    <div class="endpoint">
+                        <span class="method">GET</span>
+                        <strong>/</strong> - API Status
+                    </div>
+                    <div class="endpoint">
+                        <span class="method">POST</span>
+                        <strong>/train</strong> - Start Training
+                    </div>
+                    <div class="endpoint">
+                        <span class="method">POST</span>
+                        <strong>/predict</strong> - Make Predictions
+                    </div>
+                    <div class="endpoint">
+                        <span class="method">GET</span>
+                        <strong>/results</strong> - Get Results
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px;">Quick Start</h3>
+                <div style="background: #2c3e50; color: white; padding: 15px; border-radius: 5px; font-family: monospace;">
+                    $ curl -X GET http://localhost:8000/<br>
+                    {"status": "BIGAN-PINN API is running!"}
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            BIGAN-PINN API &copy; 2024 | Physics-Informed Machine Learning
+        </div>
+    </div>
+</body>
+</html>
